@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阮门天下官方导航</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background: radial-gradient(circle at top, #1b2a6b, #050816);
+  overflow:hidden;
+  color:#fff;
+}
+
+/* 星空canvas */
+#stars {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+
+/* 顶部 */
+header {
+  text-align:center;
+  padding:60px 20px 20px;
+  position:relative;
+  z-index:2;
+  animation: fadeDown 1.2s ease;
+}
+
+header h1 {
+  font-size:40px;
+  background: linear-gradient(90deg,#4fc3f7,#b388ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+header p {
+  opacity:0.7;
+}
+
+/* 卡片区 */
+.container {
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  margin-top:20px;
+}
+
+/* 卡片 */
+.card {
+  width:85%;
+  max-width:380px;
+  padding:18px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  border:1px solid rgba(120,120,255,0.4);
+  box-shadow:0 0 25px rgba(100,150,255,0.25);
+  cursor:pointer;
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+  animation: popIn 0.8s ease forwards;
+  opacity:0;
+}
+
+.card:nth-child(1){animation-delay:0.2s;}
+.card:nth-child(2){animation-delay:0.4s;}
+.card:nth-child(3){animation-delay:0.6s;}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:0 0 35px rgba(180,120,255,0.6);
+}
+
+.title {
+  font-size:20px;
+  font-weight:bold;
+}
+
+.link {
+  font-size:13px;
+  opacity:0.8;
+  margin-top:6px;
+}
+
+/* ripple效果 */
+.ripple {
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  transform:scale(0);
+  animation:ripple 0.6s linear;
+  pointer-events:none;
+}
+
+@keyframes ripple {
+  to {
+    transform:scale(4);
+    opacity:0;
+  }
+}
+
+@keyframes popIn {
+  from {transform:translateY(20px); opacity:0;}
+  to {transform:translateY(0); opacity:1;}
+}
+
+@keyframes fadeDown {
+  from {opacity:0; transform:translateY(-20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* 联系方式 */
+.contact {
+  text-align:center;
+  margin-top:35px;
+  font-size:14px;
+  opacity:0.85;
+  position:relative;
+  z-index:2;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<header>
+  <h1>阮门天下</h1>
+  <p>官方导航入口</p>
+</header>
+
+<div class="container">
+
+  <div class="card" onclick="go(this,'https://shu87.top')">
+    🏆 胜天国际
+    <div class="link">shu87.top → 立即进入</div>
+  </div>
+
+  <div class="card" onclick="go(this,'https://20mhy.top')">
+    👑 壹号娱乐
+    <div class="link">20mhy.top → 立即进入</div>
+  </div>
+
+  <div class="card" onclick="go(this,'https://gh44j.top')">
+    💎 聚鑫汇国际
+    <div class="link">gh44j.top → 立即进入</div>
+  </div>
+
+</div>
+
+<div class="contact">
+📨 Telegram：@SAloe188<br>
+💬 旺旺：550179898
+</div>
+
+<script>
+
+/* 点击水波纹 + 跳转 */
+function go(el,url){
+  let ripple=document.createElement("span");
+  ripple.classList.add("ripple");
+  el.appendChild(ripple);
+
+  setTimeout(()=>{window.open(url,"_blank");},300);
+  setTimeout(()=>{ripple.remove();},600);
+}
+
+/* 星空粒子 */
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+for(let i=0;i<120;i++){
+  stars.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.5,
+    d:Math.random()*1
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+
+    s.y+=s.d;
+    if(s.y>canvas.height){
+      s.y=0;
+      s.x=Math.random()*canvas.width;
+    }
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+
+window.addEventListener("resize",()=>{
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>
